@@ -1,8 +1,3 @@
-* Time and effort
-* User efficiency and learnability
-  * Have to be able to perform actions 
------------
-
 # What is most important?
 1. Usefulness
 1. User Efficiency
