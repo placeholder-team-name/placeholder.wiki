@@ -144,4 +144,12 @@ None, it just displays the notebook content
 
 `render`ed - The output HTML content of the notebook.
 
+### Component Name
+### State
+### Props
+### Functionality
+### Connections
+#### Inputs
+#### Outputs
+
 # Back end
