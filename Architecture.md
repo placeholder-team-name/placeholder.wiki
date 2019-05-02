@@ -4,55 +4,52 @@ The front end of the software will handle the views that the user interacts with
 
 ## Authentication
 
-### State 
+### State
 
-| Name | Type | Description |
-|---|---|---|
+| Name                 | Type      | Description                                                                           |
+| -------------------- | --------- | ------------------------------------------------------------------------------------- |
 | `userAuthentication` | `boolean` | This is used to track whether the user is logged in with Google Authentication or not |
 
 ### Props
 
-| Name | Type | Description |
-|---|---|---|
+| Name   | Type            | Description            |
+| ------ | --------------- | ---------------------- |
 | `user` | `Firebase.User` | Current logged in user |
-
 
 ### Functionality
 
-
-| Name | Parameters | Return | Behavior | 
-|---|---|---|---|
-| `loginUser()` | `None` | `boolean` | Logs the User into the application using firebase/Google Authentication. Returns true/false upon login success |
-| `logoutUser()` | `None` | `boolean` | Logs the User out of the application using firebase/Google Authentication. Returns true/false upon login success |
+| Name           | Parameters | Return    | Behavior                                                                                                         |
+| -------------- | ---------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `loginUser()`  | `None`     | `boolean` | Logs the User into the application using firebase/Google Authentication. Returns true/false upon login success   |
+| `logoutUser()` | `None`     | `boolean` | Logs the User out of the application using firebase/Google Authentication. Returns true/false upon login success |
 
 ### Connections
 
 #### Outputs
 
-`props.user` - Sent down to WriteAndPreviewComponent to be used for seeing which user is logged in and tracking any preferences 
+`props.user` - Sent down to WriteAndPreviewComponent to be used for seeing which user is logged in and tracking any preferences
 
 ## WriteAndPreviewComponent
 
 WriteAndPreview is a page that contains all the components allowing the user to write and preview their notebook. It renders the Write component and Preview component.
 
-### State 
+### State
 
-| Name | Type | Description | 
-|---|---|---|
+| Name                  | Type                                                            | Description                                                               |
+| --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `userNotebookContent` | `NotebookContent` (whatever React-Draft-WYSIWYG’s data type is) | The user’s notebook content as data from the React-Draft-WYSIWYG library. |
 
 ### Props
 
-| Name | Type | Description | 
-|---|---|---|
+| Name   | Type            | Description            |
+| ------ | --------------- | ---------------------- |
 | `user` | `Firebase.User` | Current logged in user |
 
 ### Functionality
 
-
-| Name | Parameters | Return | Behavior |
-|---|---|---|---|
-|  `setUserNotebookContent()` | `NotebookContent` | None | Sets the user’s notebook content to the provided data. This is designed to be a function passed down to a child component to lift up state. | 
+| Name                       | Parameters        | Return | Behavior                                                                                                                                    |
+| -------------------------- | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setUserNotebookContent()` | `NotebookContent` | None   | Sets the user’s notebook content to the provided data. This is designed to be a function passed down to a child component to lift up state. |
 
 ### Connections
 
@@ -74,33 +71,33 @@ WriteAndPreview is a page that contains all the components allowing the user to 
 
 ## WriteComponent
 
-The Write component is a page that contains all the components allowing the user to write their notebook. It is powered by [React-Draft-WYSIWYG](https://www.npmjs.com/package/react-draft-wysiwyg). 
+The Write component is a page that contains all the components allowing the user to write their notebook. It is powered by [React-Draft-WYSIWYG](https://www.npmjs.com/package/react-draft-wysiwyg).
 
 ### State
 
-| Name | Type | Description | 
-|---|---|---|
-| `savedLatestDataToFirebase` | `boolean` | If the user has modified their notebook or not, and if it has been saved. This should be used for some sort of “saved” indicator to the user. | 
-| `errorSaving` | `string` | If there is any error saving the data to firebase, this error message will be set. |
+| Name                        | Type      | Description                                                                                                                                   |
+| --------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `savedLatestDataToFirebase` | `boolean` | If the user has modified their notebook or not, and if it has been saved. This should be used for some sort of “saved” indicator to the user. |
+| `errorSaving`               | `string`  | If there is any error saving the data to firebase, this error message will be set.                                                            |
 
 ### Props
 
-| Name | Type | Description | 
-|---|---|---|
-| `user` | `Firebase.User` | Current logged in user | 
-| `userNotebookContent` | `NotebookContent` | User’s notebook content to be rendered by React-Draft-WYSIWYG | 
+| Name                     | Type                                 | Description                                                                  |
+| ------------------------ | ------------------------------------ | ---------------------------------------------------------------------------- |
+| `user`                   | `Firebase.User`                      | Current logged in user                                                       |
+| `userNotebookContent`    | `NotebookContent`                    | User’s notebook content to be rendered by React-Draft-WYSIWYG                |
 | `setUserNotebookContent` | `(content: NotebookContent) => void` | Sets the user’s notebook content in the parent component (`WriteAndPreview`) |
 
 ### Functionality
 
-| Name | Parameters | Return | Behavior |
-|---|---|---|---|
-| `sendUserNotebookContentToFirebase()` | `None` | `None` | Takes the state of the user notebook content, converts it to HTML, and stores it in Firebase. It converts it to HTML so that the back end service can immediately send emails out using the rendered notebook. If successful, it sets the state `savedLatestDataToFirebase` to `true`, otherwise it sets the error of `errorSaving` to the error received from Firebase. |
-| `setErrorSaving()` | `error: string` | `None` | Sets the `errorSaving` state to the provided string |
-| `resetErrors()` | `None` | `None` | Resets all the error states to empty strings |
-| `uploadImageToFirebase()` | `Event` | `{data: {link: string}}` | The callback function that React-Draft-WYSIWYG takes for uploading images and putting in the image to the editor. It will upload an image to Firebase storage. |
-| `getLastEditedOverDayAgo()` | `None` | `boolean` | In order to determine if a prompt should be shown, we should check if the last edited time was over a day ago. This is the easiest way to check for a minimum viable product. ASSUMPTION MADE: User only edits their notebook the day of. |
-| `generatePrompt()` | `None` | `String` | Generates a prompt based on the local time of day and month. Can be improved on in the future to support a larger range of prompts |
+| Name                                  | Parameters      | Return                   | Behavior                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------- | --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `sendUserNotebookContentToFirebase()` | `None`          | `None`                   | Takes the state of the user notebook content, converts it to HTML, and stores it in Firebase. It converts it to HTML so that the back end service can immediately send emails out using the rendered notebook. If successful, it sets the state `savedLatestDataToFirebase` to `true`, otherwise it sets the error of `errorSaving` to the error received from Firebase. |
+| `setErrorSaving()`                    | `error: string` | `None`                   | Sets the `errorSaving` state to the provided string                                                                                                                                                                                                                                                                                                                      |
+| `resetErrors()`                       | `None`          | `None`                   | Resets all the error states to empty strings                                                                                                                                                                                                                                                                                                                             |
+| `uploadImageToFirebase()`             | `Event`         | `{data: {link: string}}` | The callback function that React-Draft-WYSIWYG takes for uploading images and putting in the image to the editor. It will upload an image to Firebase storage.                                                                                                                                                                                                           |
+| `getLastEditedOverDayAgo()`           | `None`          | `boolean`                | In order to determine if a prompt should be shown, we should check if the last edited time was over a day ago. This is the easiest way to check for a minimum viable product. ASSUMPTION MADE: User only edits their notebook the day of.                                                                                                                                |
+| `generatePrompt()`                    | `None`          | `String`                 | Generates a prompt based on the local time of day and month. Can be improved on in the future to support a larger range of prompts                                                                                                                                                                                                                                       |
 
 ### Connections
 
@@ -126,8 +123,8 @@ None
 
 ### Props
 
-| Name | Type | Description | 
-|---|---|---|
+| Name                  | Type              | Description                                                     |
+| --------------------- | ----------------- | --------------------------------------------------------------- |
 | `userNotebookContent` | `NotebookContent` | User’s notebook content to be rendered in the preview component |
 
 ### Functionality
@@ -144,12 +141,50 @@ None, it just displays the notebook content
 
 `render`ed - The output HTML content of the notebook.
 
-### Component Name
+## RecipientList
+
+Component responsible for rendering a user's recipient list. A recipient is someone who receives their email.
+
 ### State
+
+| Name           | Type            | Description                                                                                   |
+| -------------- | --------------- | --------------------------------------------------------------------------------------------- |
+| `user`         | `Firebase.User` | Current logged in user                                                                        |
+| `users`        | `array`         | The user's list of recipients as an array of objects with firstName, lastName, and email keys |
+| `errorLoading` | `string`        | If there is an error loading the data from Firebase, this error message will be set           |
+
 ### Props
+
+| Name   | Type            | Description            |
+| ------ | --------------- | ---------------------- |
+| `user` | `Firebase.User` | Current logged in user |
+
 ### Functionality
+
+None, it just displays the notebook content
+
 ### Connections
+
 #### Inputs
+
+`props.user` - The authenticated user, for later grabbing the user’s user id and fetching their recipient list
+
+#### Outputs
+
+None
+
+### Component Name
+
+### State
+
+### Props
+
+### Functionality
+
+### Connections
+
+#### Inputs
+
 #### Outputs
 
 # Back end
