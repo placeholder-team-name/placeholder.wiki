@@ -278,3 +278,7 @@ None
 #### Outputs
 
 None
+
+# Back end
+
+Our Node.js (Express) server will interface with our client and Firebase database to handle email and push notifications.
