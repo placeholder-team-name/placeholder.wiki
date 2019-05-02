@@ -150,7 +150,7 @@ Component responsible for rendering a user's recipient list. A recipient is some
 | Name           | Type            | Description                                                                                   |
 | -------------- | --------------- | --------------------------------------------------------------------------------------------- |
 | `user`         | `Firebase.User` | Current logged in user                                                                        |
-| `users`        | `array`         | The user's list of recipients as an array of objects with firstName, lastName, and email keys |
+| `recipients`   | `array`         | The user's list of recipients as an array of objects with firstName, lastName, and email keys |
 | `errorLoading` | `string`        | If there is an error loading the data from Firebase, this error message will be set           |
 
 ### Props
@@ -161,11 +161,11 @@ Component responsible for rendering a user's recipient list. A recipient is some
 
 ### Functionality
 
-| Name                | Parameters      | Return | Behavior                                             |
-| ------------------- | --------------- | ------ | ---------------------------------------------------- |
-| `fetchRecipients()` | `None`          | `None` | Queries Firebase for the user's list of recipients   |
-| `setErrorLoading()` | `error: string` | `None` | Sets the `errorLoading` state to the provided string |
-| `resetErrors()`     | `None`          | `None` | Resets all the error states to empty strings         |
+| Name                | Parameters      | Return | Behavior                                                                                                                                                                                                      |
+| ------------------- | --------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fetchRecipients()` | `None`          | `None` | Queries Firebase for the user's list of recipients. If successful, it sets the state `recipients` to a list of recipients, otherwise it sets the error of `errorLoading` to the error received from Firebase. |  |
+| `setErrorLoading()` | `error: string` | `None` | Sets the `errorLoading` state to the provided string                                                                                                                                                          |
+| `resetErrors()`     | `None`          | `None` | Resets all the error states to empty strings                                                                                                                                                                  |
 
 ### Connections
 
@@ -192,28 +192,26 @@ None, although our app wraps every list item (see RecipientDetail) in a Link tag
 
 ### Props
 
-`props.user` - The authenticated user, for later grabbing the user’s user id and fetching their recipient list
+`props.user` - The authenticated user, for later grabbing the user’s user id and fetching the information of the recipient in question.
+
+We get the recipient's ID from the URL (e.g. /users/42), which is why we do not have to pass it into any functions.
 
 ### Functionality
+
+| Name                        | Parameters      | Return | Behavior                                                                                                                                                                                                     |
+| --------------------------- | --------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fetchRecipient()`          | `None`          | `None` | Queries Firebase for the details of the recipient. If successful, it sets the state `firstName`, `lastName`, and `email`, otherwise it sets the error of `errorLoading` to the error received from Firebase. |  |
+| `setErrorLoading()`         | `error: string` | `None` | Sets the `errorLoading` state to the provided string                                                                                                                                                         |
+| `sendUserEditsToFirebase()` | `None`          | `None` | Takes the user's edits and sends them to Firebase. If successful, it sets the state `savedLatestDataToFirebase` to `true`, otherwise it sets the error of `errorSaving` to the error received from Firebase. |
+| `setErrorSaving()`          | `error: string` | `None` | Sets the `errorSaving` state to the provided string                                                                                                                                                          |
+| `resetErrors()`             | `None`          | `None` | Resets all the error states to empty strings                                                                                                                                                                 |
 
 ### Connections
 
 #### Inputs
 
-#### Outputs
-
-### Component Name
-
-### State
-
-### Props
-
-### Functionality
-
-### Connections
-
-#### Inputs
+`props.user` - The authenticated user, for later grabbing the user’s user id and fetching the information of the recipient in question
 
 #### Outputs
 
-# Back end
+None
