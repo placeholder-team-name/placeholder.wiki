@@ -147,11 +147,10 @@ Component responsible for rendering a user's recipient list. A recipient is some
 
 ### State
 
-| Name           | Type            | Description                                                                                   |
-| -------------- | --------------- | --------------------------------------------------------------------------------------------- |
-| `user`         | `Firebase.User` | Current logged in user                                                                        |
-| `recipients`   | `array`         | The user's list of recipients as an array of objects with firstName, lastName, and email keys |
-| `errorLoading` | `string`        | If there is an error loading the data from Firebase, this error message will be set           |
+| Name           | Type     | Description                                                                                   |
+| -------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `recipients`   | `array`  | The user's list of recipients as an array of objects with firstName, lastName, and email keys |
+| `errorLoading` | `string` | If there is an error loading the data from Firebase, this error message will be set           |
 
 ### Props
 
@@ -175,7 +174,7 @@ Component responsible for rendering a user's recipient list. A recipient is some
 
 #### Outputs
 
-None, although our app wraps every list item (see RecipientDetail) in a Link tag that specifies that recipient's detail page. E.g. <Link to="/users/42">. Our detail view will use this uid in the URL to render its information.
+None, although our app wraps every list item (see RecipientDetail) in a Link tag that specifies that recipient's detail page. E.g. `<Link to="/users/42">...</Link>`. Our detail view will use the uid in the URL to render its information.
 
 ## RecipientDetail
 
@@ -183,30 +182,32 @@ Component that enables the user to view and edit the contact details of a single
 
 ### State
 
-| Name           | Type      | Description                                                                                                                                 |
-| -------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `isEditing`    | `boolean` | Indicates whether the user is viewing or editing the recipient                                                                              |
-| `firstName`    | `string`  | Recipient's first name. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call |
-| `lastName`     | `string`  | Recipient's last name. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call  |
-| `email`        | `string`  | Recipient's email. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call      |  |
-| `errorLoading` | `string`  | If there is an error loading the data from Firebase, this error message will be set                                                         |
-| `errorSaving`  | `string`  | If there is an error saving edits to Firebase, this error message will be set                                                               |
+| Name            | Type      | Description                                                                                                                 |
+| --------------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `isEditing`     | `boolean` | Indicates whether the user is viewing or editing the recipient                                                              |
+| `firstName`     | `string`  | Recipient's first name. Value comes from the API but is also used to store a user's edits before we send them to our server |
+| `lastName`      | `string`  | Recipient's last name. Value comes from the API but is also used to store a user's edits before we send them to our server  |
+| `email`         | `string`  | Recipient's email. Value comes from the API but is also used to store a user's edits before we send them to our server      |  |
+| `errorLoading`  | `string`  | If there is an error loading the data from Firebase, this error message will be set                                         |
+| `errorSaving`   | `string`  | If there is an error saving edits to Firebase, this error message will be set                                               |
+| `errorDeleting` | `string`  | If there is an error deleting the user, this error message will be set                                                      |
 
 ### Props
 
-`props.user` - The authenticated user, for later grabbing the user’s user id and fetching the information of the recipient in question.
+`props.user` - The authenticated user, for later grabbing the user’s user id and fetching the information of the recipient the user is viewing.
 
 We get the recipient's ID from the URL (e.g. /users/42), which is why we do not have to pass it into any functions.
 
 ### Functionality
 
-| Name                             | Parameters      | Return | Behavior                                                                                                                                                                                                                   |
-| -------------------------------- | --------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fetchRecipient()`               | `None`          | `None` | Queries Firebase for the details of the recipient. If successful, it sets the state `firstName`, `lastName`, and `email`, otherwise it sets the error of `errorLoading` to the error received from Firebase.               |  |
-| `setErrorLoading()`              | `error: string` | `None` | Sets the `errorLoading` state to the provided string                                                                                                                                                                       |
-| `sendRecipientEditsToFirebase()` | `None`          | `None` | Takes the user's edits and sends them to Firebase. If successful, it programmatically redirects the user to the RecipientList component, otherwise it sets the error of `errorSaving` to the error received from Firebase. |
-| `setErrorSaving()`               | `error: string` | `None` | Sets the `errorSaving` state to the provided string                                                                                                                                                                        |
-| `resetErrors()`                  | `None`          | `None` | Resets all the error states to empty strings                                                                                                                                                                               |
+| Name                             | Parameters      | Return | Behavior                                                                                                                                                                                                                                             |
+| -------------------------------- | --------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fetchRecipient()`               | `None`          | `None` | Queries Firebase for the details of the recipient. If successful, it sets the state `firstName`, `lastName`, and `email`, otherwise it sets the error of `errorLoading` to the error received from Firebase.                                         |  |
+| `setErrorLoading()`              | `error: string` | `None` | Sets the `errorLoading` state to the provided string                                                                                                                                                                                                 |
+| `sendRecipientEditsToFirebase()` | `None`          | `None` | Takes the user's edits to a recipient and sends them to Firebase. If successful, it programmatically redirects the user to the RecipientList component, otherwise it sets the error of `errorSaving` to the error received from Firebase.            |
+| `setErrorSaving()`               | `error: string` | `None` | Sets the `errorSaving` state to the provided string                                                                                                                                                                                                  |
+| `deleteRecipient()`              | `None`          | `None` | Delete's the recipient by modifying the user's recipient list in Firebase. If succesful, it programmatically redirects the user to the Recipient List component, otherwise it sets the error of `errorDeleting` to the error received from Firebase. |
+| `resetErrors()`                  | `None`          | `None` | Resets all the error states to empty strings                                                                                                                                                                                                         |
 
 ### Connections
 
@@ -237,7 +238,6 @@ None
 
 | Name                        | Parameters      | Return | Behavior                                                                                                                                                                                                      |
 | --------------------------- | --------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                             |
 | `sendRecipientToFirebase()` | `None`          | `None` | Takes the new recipient and sends them to Firebase. If successful, it programmatically redirects the user to RecipientList, otherwise it sets the error of `errorSaving` to the error received from Firebase. |
 | `setErrorSaving()`          | `error: string` | `None` | Sets the `errorSaving` state to the provided string                                                                                                                                                           |
 | `resetErrors()`             | `None`          | `None` | Resets all the error states to empty strings                                                                                                                                                                  |
