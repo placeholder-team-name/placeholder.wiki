@@ -326,3 +326,22 @@ Our Node.js (Express) server will interface with our client and Firebase databas
 | `fetchAllUsers()`                                          | `nextPageToken?: string`                                      | `array` | Fetches all the users from our Firebase database, with a limit of 1000 users at a time. Requires access to the globally initialized firebase-admin SDK. Optionally takes in a Firebase nextPageToken to control which 1000 users to load. Per the Firebase docs, if no pageToken is provided, this function will return all users ordered by uid. If successful, returns the users as an array. Every user object has a Cloud Messaging token we will use for push notifications. If unsuccesful, throws an error that we handle using a try/catch block. |
 | `sendPushNotification(message, link, tokens)`              | `message: string`, `link: string`, `tokens: array of strings` | `None`  | Sends a push notification with the provided message and onOpen link to a set of users specified by tokens. Tokens is an array with the Cloud Messaging tokens of the users who will receive the notification. If successful, sends the push notification to the users in question. If unsuccesful, throws an error that we handle using a try/catch block.                                                                                                                                                                                                |  |
 | `schedulePushNotification(schedule, sendPushNotification)` | `schedule: string`, `sendPushNotification: function`          | `None`  | Uses `node-cron` to call the function sendPushNotification on a regular schedule. Cadence is specified in cron format (e.g. `* * * * *`) If succesful, console.logs a timestamp and the push notification it sent. If unsuccessful, console.logs a timestamp and an error string.                                                                                                                                                                                                                                                                         |  |
+
+## POST /SendEmail 
+/SendEmail will use from the request and hit the SendGrid API to send emails to specified recipients.
+
+### Inputs
+`req.body` - /SendEmail will take in a request body.
+* `recipients`: list of recipients passed on from front end
+* `userid`: userid to get notebook from Firebase
+* `month`: month of notebook to get from Firebase
+
+### Outputs
+`res.json` - /SendEmail will return a result json
+* `statusCode`: 200 when successful or 400 if failed
+* `error`: returns error if failed
+
+### SendGrid API
+https://github.com/sendgrid/sendgrid-nodejs/blob/master/packages/mail/USE_CASES.md
+We will be using the Mail Service for the Sendgrid v3 Web API.
+
