@@ -251,3 +251,30 @@ None
 #### Outputs
 
 None
+
+## NotificationPermissions
+
+### State
+
+None
+
+### Props
+
+`props.user` - The authenticated user, for determining the user's notification token and saving this token to the user's Firebase profile
+
+### Functionality
+
+| Name                    | Parameters             | Return   | Behavior                                                                                                                                                                                                                                                                            |
+| ----------------------- | ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `requestPermissions()`  | `None`                 | `string` | Triggers the browser's notification request window. If successful, it returns the user's Firebase Cloud Messaging token and calls `sendTokenToFirebase` with the token. If unsucessful, it calls sendTokenToFirebase with `null`.                                                   |
+| `sendTokenToFirebase()` | `token: string | null` | `None`   | Saves the user's Cloud Messaging token to Firebase. Saves `null` if the user did not enable notifications. We use this token to send the user push notifications. To not interrupt the core experience, this function fails silently and does not modify state to display an error. |
+
+### Connections
+
+#### Inputs
+
+`props.user` - The authenticated user, for later grabbing the user’s recipient token and saving it to our server
+
+#### Outputs
+
+None
