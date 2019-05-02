@@ -161,7 +161,11 @@ Component responsible for rendering a user's recipient list. A recipient is some
 
 ### Functionality
 
-None, it just displays the notebook content
+| Name                | Parameters      | Return | Behavior                                             |
+| ------------------- | --------------- | ------ | ---------------------------------------------------- |
+| `fetchRecipients()` | `error: string` | `None` | Queries Firebase for the user's list of recipients   |
+| `setErrorLoading()` | `error: string` | `None` | Sets the `errorLoading` state to the provided string |
+| `resetErrors()`     | `None`          | `None` | Resets all the error states to empty strings         |
 
 ### Connections
 
@@ -171,7 +175,7 @@ None, it just displays the notebook content
 
 #### Outputs
 
-None
+None, although our app wraps every list item (see RecipientDetail) in a Link tag that specifies that recipient's detail page. E.g. <Link to="/users/42">. Our detail view will use this uid in the URL to render its information.
 
 ### Component Name
 
