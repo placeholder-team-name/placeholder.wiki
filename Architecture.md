@@ -279,6 +279,42 @@ None
 
 None
 
+## SendComponent
+Send is a component that allows the user to send their notebook content to recipients. 
+
+### State
+
+| Name | Type | Description | 
+|---|---|---|
+| `sentLastestNotebookToRecipients` | `boolean` | If the user has sent their notebook or not, and if it was successfully sent. This should be used for some sort of “sent” indicator to the user. | 
+| `errorSending` | `string` | If there is any error sending the data to the backend, this error message will be set. |
+
+### Props
+
+| Name | Type | Description | 
+|---|---|---|
+| `user` | `Firebase.User` | Current logged in user |
+| `recipients` | `Recipient` object | List of recipients to send email to |
+### Functionality
+
+| Name | Parameters | Return | Behavior |
+|---|---|---|---|
+| `sendEmail()` | `userID` | `None` | Calls the backend endpoint to send email of the current month of the current user given the userID. If successful, it sets the state `sentLastestNotebookToRecipients` to `true`, otherwise it sets the error of `errorSending` to the error received from the backend. |
+| `setErrorSending()` | `error: string` | `None` | Sets the `errorSending` state to the provided string | 
+| `resetErrors()` | `None` | `None` | Resets all the error states to empty strings |
+
+### Connections
+
+#### Inputs
+
+`props.user` - The authenticated user, for later grabbing the user’s user id.
+`props.recipients` - The list of recipients, for sending in request body to backend.
+
+#### Outputs
+
+`PreviewComponent` - Provides `PreviewComponent` a way to send the previewed notebook.
+
+
 # Back end
 
 Our Node.js (Express) server will interface with our client and Firebase database to handle email and push notifications.
