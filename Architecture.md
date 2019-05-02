@@ -163,7 +163,7 @@ Component responsible for rendering a user's recipient list. A recipient is some
 
 | Name                | Parameters      | Return | Behavior                                             |
 | ------------------- | --------------- | ------ | ---------------------------------------------------- |
-| `fetchRecipients()` | `error: string` | `None` | Queries Firebase for the user's list of recipients   |
+| `fetchRecipients()` | `None`          | `None` | Queries Firebase for the user's list of recipients   |
 | `setErrorLoading()` | `error: string` | `None` | Sets the `errorLoading` state to the provided string |
 | `resetErrors()`     | `None`          | `None` | Resets all the error states to empty strings         |
 
@@ -176,6 +176,31 @@ Component responsible for rendering a user's recipient list. A recipient is some
 #### Outputs
 
 None, although our app wraps every list item (see RecipientDetail) in a Link tag that specifies that recipient's detail page. E.g. <Link to="/users/42">. Our detail view will use this uid in the URL to render its information.
+
+## RecipientDetail
+
+### State
+
+| Name           | Type      | Description                                                                                                                                 |
+| -------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isEditing`    | `boolean` | Indicates whether the user is viewing or editing the recipient                                                                              |
+| `firstName`    | `string`  | Recipient's first name. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call |
+| `lastName`     | `string`  | Recipient's last name. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call  |
+| `email`        | `string`  | Recipient's email. Value comes from the API but is also used to store a user's edits before we send them to our server via an API call      |  |
+| `errorLoading` | `string`  | If there is an error loading the data from Firebase, this error message will be set                                                         |
+| `errorSaving`  | `string`  | If there is an error saving edits to Firebase, this error message will be set                                                               |
+
+### Props
+
+`props.user` - The authenticated user, for later grabbing the user’s user id and fetching their recipient list
+
+### Functionality
+
+### Connections
+
+#### Inputs
+
+#### Outputs
 
 ### Component Name
 
