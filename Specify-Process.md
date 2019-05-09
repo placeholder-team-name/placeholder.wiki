@@ -1,12 +1,12 @@
 
-# How will you communicate with teammates you depend on? Describe specific tools or contexts.
+## How will you communicate with teammates you depend on? Describe specific tools or contexts.
 
 * Talk in a group chat using **Facebook Messenger** for issues because our team is small enough to do so. We can also get a sense of parts of the program that might not be relevant to the individual but would help to understand the system as a whole. If it becomes too cluttered, we can split off into private messages using the **Slack** channel.
 * We also have a **Trello** board to manage tasks, which can also be a form of communication between each other so we know what tasks are blocking others
 * **Github issues** is also another way we can manage smaller issues that are blocking. 
 * We decided on these tools because during our first few meetings we specified the working style that each member is best productive at. From talking through them, we determined Messenger is the most frequent and convenient tool for communication. Trello boards will help keep us on track as all our members have experience working with it. Github issues were identified and agreed upon as a productive way for development issues to be brought up. 
 
-# What coordination and planning practices will you follow? Identify daily scrums, sprint planning meetings, ad hoc meetings, or other ways of coordinating work.
+## What coordination and planning practices will you follow? Identify daily scrums, sprint planning meetings, ad hoc meetings, or other ways of coordinating work.
 
 * Weekly meetings:
   * We understand that everyone has a busy schedule, so we determined that a weekly meeting will work best to coordinate and plan. Meeting daily or more than once a week is an unrealistic goal, which through working with the team so far we decided that weekly meetings would be best.
@@ -16,7 +16,7 @@
   * As mentioned, we will use **Trello** and **Github issues** to coordinate development issues and tasks.
 
 
-# Who will own each of the components in your architecture? Owning them means being responsible for writing them and making sure they are functional and correct.
+## Who will own each of the components in your architecture? Owning them means being responsible for writing them and making sure they are functional and correct.
 
 * We specified who owned what when we create the Architecture document.
  * For reference: 
@@ -41,11 +41,11 @@
   * Vincent is knowledgeable in frontend aspects and so his expertise would be helpful in working with the different Recipient components we have. He also is skilled in working with CRON jobs, hence why he is responsible for the backend push notifications.
   * Claire is our main backend developer experienced in working with REST API as well as SendGrid, the Mail Service we will be using. SendComponent mainly deals with talking to the backend, which is also why she owns this component as well.
 
-# By what date will you have a release candidate (beta version)?
+## By what date will you have a release candidate (beta version)?
 
 * A week or two before the due date, to make sure it is fairly functional. The rest of the time will be for ironing out bugs
 
-# What practices will you use to know if you're making progress toward that release candidate?
+## What practices will you use to know if you're making progress toward that release candidate?
 
 * We will check in on requirements progress and also check off the requirements in **Trello**. We plan on using **Trello** to specify deadlines and owners to make it clear who has to finish *what* until *when*. 
   * Each owner is in charge of marking off progress.
@@ -53,7 +53,7 @@
   * Issuer is in charge of marking off progress.
 * During our weekly meetings, we will run through requirements progress as well to ensure that we are making progress toward the release candidate.
 
-# What practices will you follow to improve your process if it's not working?
+## What practices will you follow to improve your process if it's not working?
 
 * At the any point, we can conduct a verbal evaluation with our teammates to ensure that the process we have is working to meet our release candidate. 
 * If we determine that our process is not working, we will address this issue during our weekly meetings and come up with a revised process. If necessary, we can move around work to make sure we are meeting requirements goals. 
