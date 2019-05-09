@@ -11,7 +11,7 @@
 * Weekly meetings:
   * We understand that everyone has a busy schedule, so we determined that a weekly meeting will work best to coordinate and plan. Meeting daily or more than once a week is an unrealistic goal, which through working with the team so far we decided that weekly meetings would be best.
   * We will also bring up planning upcoming weeks during this weekly meeting as well as a check in of current progress. 
-  * Planning for weekly meetings will be done by Claire, our project manager. In terms of who leads the weekly meetings will be determined beforehand through issues that came up that week as well as looking at requirements progress in **Trello**.
+  * Planning for weekly meetings will be done by Claire, our project manager. Who leads the weekly meetings will be determined beforehand through issues that came up that week as well as looking at requirements progress in **Trello**.
 * Coordination:
   * As mentioned, we will use **Trello** and **Github issues** to coordinate development issues and tasks.
 
@@ -33,17 +33,17 @@
 | Push-Notifications (backend) | Vincent   |
 | SendEmail (backend)          | Claire    |
  
-* People can move around or request others to work on certain parts if there are some moments when one person has issues arise where they cannot finish their work.
+* People can move around or request others to work on certain parts if there are moments when one person has issues that prevent them from finishing their work.
 * We will be coordinating with teammates we depend on through online communication specified above to make sure those components are functional and correct for everyone’s usage.
 * Owners were determined during architecture building, and this was decided through ruling out what people wanted to work on and what each person’s skill set provided. 
-  * William is our lead engineer, and had the most knowledge about functionalities needed for the Write/Preview Components.
+  * William is our lead engineer and had the most knowledge about functionalities needed for the Write/Preview Components.
   * Chai has experience in Firebase authentication. NotificationPermissions also deals with Firebase functionalities.
   * Vincent is knowledgeable in frontend aspects and so his expertise would be helpful in working with the different Recipient components we have. He also is skilled in working with CRON jobs, hence why he is responsible for the backend push notifications.
   * Claire is our main backend developer experienced in working with REST API as well as SendGrid, the Mail Service we will be using. SendComponent mainly deals with talking to the backend, which is also why she owns this component as well.
 
 ## By what date will you have a release candidate (beta version)?
 
-* A week or two before the due date, to make sure it is fairly functional. The rest of the time will be for ironing out bugs
+* A week or two before the due date, to make sure it is fairly functional. The rest of the time will be for ironing out bugs.
 
 ## What practices will you use to know if you're making progress toward that release candidate?
 
@@ -55,9 +55,9 @@
 
 ## What practices will you follow to improve your process if it's not working?
 
-* At the any point, we can conduct a verbal evaluation with our teammates to ensure that the process we have is working to meet our release candidate. 
+* At any point, we can conduct a verbal evaluation with our teammates to ensure that the process we have is working to meet our release candidate. 
 * If we determine that our process is not working, we will address this issue during our weekly meetings and come up with a revised process. If necessary, we can move around work to make sure we are meeting requirements goals. 
-* We will also conduct check ins with dependent component owners to see how we’re doing on progress. This will ensure that each person has a responsibility to check in with another teammate to keep all of us on track.
+* We will also conduct check-ins with dependent component owners to see how we’re doing on progress. This will ensure that each person has a responsibility to check in with another teammate to keep all of us on track.
 
 
 
