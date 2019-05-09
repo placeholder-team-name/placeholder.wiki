@@ -1,7 +1,7 @@
 
 ## How will you communicate with teammates you depend on? Describe specific tools or contexts.
 
-* Talk in a group chat using **Facebook Messenger** for issues because our team is small enough to do so. We can also get a sense of parts of the program that might not be relevant to the individual but would help to understand the system as a whole. If it becomes too cluttered, we can split off into private messages using the **Slack** channel.
+* Talk in a group chat using **Facebook Messenger** for issues because our team is small enough to do so. We can also get a sense of parts of the program that might not be relevant to the individual but would help to understand the system as a whole. Our team prefers Messenger over Slack because we already rely on it for our other communication. However, if it becomes too cluttered, we can split off into private messages using the **Slack** channel.
 * We also have a **Trello** board to manage tasks, which can also be a form of communication between each other so we know what tasks are blocking others
 * **Github issues** is also another way we can manage smaller issues that are blocking. 
 * We decided on these tools because during our first few meetings we specified the working style that each member is best productive at. From talking through them, we determined Messenger is the most frequent and convenient tool for communication. Trello boards will help keep us on track as all our members have experience working with it. Github issues were identified and agreed upon as a productive way for development issues to be brought up. 
