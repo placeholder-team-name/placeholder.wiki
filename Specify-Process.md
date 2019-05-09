@@ -1,10 +1,10 @@
 
 ## How will you communicate with teammates you depend on? Describe specific tools or contexts.
 
-* Talk in a group chat using **Facebook Messenger** for issues because we have a small team and do not need enterprise functionality. The benefit of a group chat is that we at all times know what everyone is working on. Seeing every conversation ensures that we become familiar with every part of our system. That way we avoid single point of failures. Our team prefers Messenger over Slack because we already rely on it for our other communication. However, if it becomes too cluttered, we can split off into private messages using the **Slack** channel.
-* We also have a **Trello** board to manage tasks, which can also be a form of communication between each other so we know what tasks are blocking others
-* **Github issues** is also another way we can manage smaller issues that are blocking. 
-* We decided on these tools because during our first few meetings we specified the working style that each member is best productive at. From talking through them, we determined Messenger is the most frequent and convenient tool for communication. Trello boards will help keep us on track as all our members have experience working with it. Github issues were identified and agreed upon as a productive way for development issues to be brought up. 
+* Talk in a group chat using **Facebook Messenger** for issues because we have a small team and do not need enterprise functionality. The benefit of a group chat is that we at all times know what everyone is working on. Seeing every conversation ensures that we become familiar with every part of our system. We avoid single point of failures. If it becomes too cluttered, we can use private messaging on our class Slack.
+* We have a **Trello** board to manage tasks. Trello gives us more granular control over project management than GitHub. It is additional communication: we know what tasks are blocking others.
+* We use **Github issues** for small, code-related problems.
+* We decided on these tools because during our first few meetings we identified the working style that makes each member the most productive. From talking through them, we determined Messenger is the most frequently used and convenient communication tool. Trello boards will help keep us on track as all our members have experience working with it. Github issues were identified and agreed upon as a productive way for development issues to be brought up. 
 
 ## What coordination and planning practices will you follow? Identify daily scrums, sprint planning meetings, ad hoc meetings, or other ways of coordinating work.
 
